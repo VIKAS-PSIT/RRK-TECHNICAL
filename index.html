@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RRK Technical Services | Renovation Experts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS for animations and effects */
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: translateY(0);
+       }
+        
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(245,158,11,0.2) 0%, transparent 50%);
+            animation: gradientShift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #f59e0b;
+            transition: width .3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+        
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .btn-hover-effect {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-hover-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.5s ease;
+        }
+        
+        .btn-hover-effect:hover::after {
+            left: 100%;
+        }
+        
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+        
+        .section-show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal animations */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #service-modal > div,
+        #projects-gallery > div {
+            animation: modalFadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-tools text-amber-500 text-3xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-800">RRK<span class="text-amber-500"> TECHNICAL SERVICES</span></span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="#home" class="nav-link text-gray-800 hover:text-amber-500 px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#services" class="nav-link text-gray-800 hover:text-amber-500 px-3 py-2 text-sm font-medium">Services</a>
+                        <a href="#projects" class="nav-link text-gray-800 hover:text-amber-500 px-3 py-2 text-sm font-medium">Projects</a>
+                        <a href="#about" class="nav-link text-gray-800 hover:text-amber-500 px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#contact" class="nav-link text-gray-800 hover:text-amber-500 px-3 py-2 text-sm font-medium">Contact</a>
+                        <button onclick="getQuote()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-300">Get Quote</button>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-800 hover:text-amber-500 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-amber-500">Home</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-amber-500">Services</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-amber-500">Projects</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-amber-500">About</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-amber-500">Contact</a>
+                <button class="w-full mt-2 bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-300">Get Quote</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-24 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:w-2/3 animate-fade-in">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Transform Your Space With the <span class="text-amber-400">Expert</span> Services</h1>
+                <p class="text-lg md:text-xl mb-8 text-gray-200">Professional home renovation, design, and technical services tailored to your needs. Quality craftsmanship with a 8-year experience.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="scrollToSection('#services')" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-md text-lg font-medium transition duration-300">Our Services</button>
+                    <button onclick="openContactForm()" class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-900 text-white px-6 py-3 rounded-md text-lg font-medium transition duration-300">Contact Us</button>
+                    <button onclick="viewAllProjects()" class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-900 text-white px-6 py-3 rounded-md text-lg font-medium transition duration-300"> Projects  </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-gray-100 py-12 section-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-amber-500 mb-2">500+</div>
+                    <div class="text-gray-600">Projects Completed</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-amber-500 mb-2">8+</div>
+                    <div class="text-gray-600">Years Experience</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-amber-500 mb-2">100%</div>
+                    <div class="text-gray-600">Client Satisfaction</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold text-amber-500 mb-2">100+</div>
+                    <div class="text-gray-600">Professional Team</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 bg-white section-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our <span class="text-amber-500">Specialized</span> Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive solutions for all your home improvement and technical needs.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <img src="Images/Luxury-villa-renovation-in-Dubai.jpg" alt="Home Renovation" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Home Renovation</h3>
+                        <p class="text-gray-600 mb-4">Complete home makeovers including kitchen remodeling, bathroom upgrades, and structural modifications.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Kitchen</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Bathroom</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Extensions</span>
+                        </div>
+                        <a href="#" onclick="learnMore('Home Renovation')" class="text-amber-500 font-medium inline-flex items-center">Learn more <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <img src="Images/EV Garage charge point.jpg" alt="EV Charging Station" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">EV Charging Station Installation</h3>
+                        <p class="text-gray-600 mb-4">Professional installation of electric vehicle charging stations for homes and businesses with certified electricians.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Residential</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Commercial</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Fast Charging</span>
+                        </div>
+                        <a href="#" onclick="learnMore('EV Charging Station Installation')" class="text-amber-500 font-medium inline-flex items-center">Learn more <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <img src="Images/Paint.jpg" alt="Painting Services" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Painting Services</h3>
+                        <p class="text-gray-600 mb-4">Interior and exterior painting with premium quality paints and finishes for lasting beauty and protection.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Interior</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Exterior</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Special Finishes</span>
+                        </div>
+                        <a href="#" onclick="learnMore('Painting Services')" class="text-amber-500 font-medium inline-flex items-center">Learn more <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <img src="Images/Before-and-after-villa-renovation-in-Dubai-showing-modern-design-transformation.jpg" alt="Interior Design" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Interior Design</h3>
+                        <p class="text-gray-600 mb-4">Custom interior design solutions that reflect your style while optimizing space and functionality.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Residential</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Commercial</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">3D Visualization</span>
+                        </div>
+                        <a href="#" onclick="learnMore('Interior Design')" class="text-amber-500 font-medium inline-flex items-center">Learn more <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 5 -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <img src="Images/Parking.jpeg" alt="Parking Space" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Parking Design & Decor</h3>
+                        <p class="text-gray-600 mb-4">Professional parking space planning, marking, and painting for optimal space utilization and safety.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Residential</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Commercial</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">ADA Compliance</span>
+                        </div>
+                        <a href="#" onclick="learnMore('Parking Design & Painting')" class="text-amber-500 font-medium inline-flex items-center">Learn more <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 6 -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <img src="Images/Tools.jpg" alt="Technical Tools" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Technical Maintenance</h3>
+                        <p class="text-gray-600 mb-4">Comprehensive maintenance services including plumbing, electrical, HVAC, and smart home installations.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Plumbing</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">Electrical</span>
+                            <span class="bg-gray-100 text-gray-800 text-xs px-3 py-1 rounded-full">HVAC</span>
+                        </div>
+                        <a href="#" onclick="learnMore('Technical Maintenance')" class="text-amber-500 font-medium inline-flex items-center">Learn more <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 md:py-24 bg-gray-100 section-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our <span class="text-amber-500">Featured</span> Projects</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our portfolio of completed projects showcasing our expertise and craftsmanship</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition duration-300 hover:shadow-xl">
+                    <div class="h-64 bg-gray-200 relative">
+                        <img src="Images/Royal Kitchen.jpg" alt="Modern Kitchen Renovation" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 bg-amber-500 text-white px-4 py-2 font-medium">Kitchen Renovation</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Modern Kitchen Makeover</h3>
+                        <p class="text-gray-600 mb-4">Complete transformation of a 2000s kitchen with custom cabinetry, quartz countertops, and smart appliances.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Completed: June 2023</span>
+                            <a href="#" onclick="viewDetails('Modern Kitchen Makeover')" class="text-amber-500 font-medium text-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition duration-300 hover:shadow-xl">
+                    <div class="h-64 bg-gray-200 relative">
+                        <img src="Images/EV Indoor Tesla.jpg" alt="EV Charging Installation" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 bg-amber-500 text-white px-4 py-2 font-medium">EV Charging</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Residential EV Charging Station</h3>
+                        <p class="text-gray-600 mb-4">Installation of all Level L1/L2 charging station with dedicated circuit and smart charging capabilities.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Completed: March 2023</span>
+                            <a href="#" onclick="viewDetails('Residential EV Charging Station')" class="text-amber-500 font-medium text-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition duration-300 hover:shadow-xl">
+                    <div class="h-64 bg-gray-200 relative">
+                        <img src="Images/An-elegant-blend-of-contemporary-and-traditional-elements-creates-a-luxurious-manager-workspace.jpg" alt="Office Interior Design" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 bg-amber-500 text-white px-4 py-2 font-medium">Interior Design</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Contemporary Office Space</h3>
+                        <p class="text-gray-600 mb-4">Complete interior design and renovation for a tech startup office with collaborative workspaces.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Completed: January 2023</span>
+                            <a href="#" onclick="viewDetails('Contemporary Office Space')" class="text-amber-500 font-medium text-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button onclick="viewAllProjects()" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 rounded-md text-lg font-medium transition duration-300">View All Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 md:py-24 bg-white section-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">What Our <span class="text-amber-500">Clients</span> Say</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Hear from homeowners and businesses who trusted us with their projects</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="text-amber-500 text-2xl mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">"RRK transformed our outdated office into a modern masterpiece. Their attention to detail and project management was exceptional. How we couldn't be happier with the results!"</p>
+                    <div class="flex items-center">
+                        <div class="h-15 w-15 rounded-full bg-gray-200 overflow-hidden mr-4">
+                            <img src="Images/Vivek_walks_ramp.jpg" alt="Sarah Johnson" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Vivek Oberoi</h4>
+                            <p class="text-sm text-gray-600">Actor & Managing Director</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="text-amber-500 text-2xl mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">"The EV charging station installation was seamless. Their electricians were knowledgeable about all the latest technologies and completed the job ahead of schedule."</p>
+                    <div class="flex items-center">
+                        <div class="h-15 w-15 rounded-full bg-gray-200 overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Michael </h4>
+                            <p class="text-sm text-gray-600">EV Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="text-amber-500 text-2xl mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Our office redesign exceeded expectations. The team understood our brand identity and created a space that boosts productivity while being aesthetically stunning."</p>
+                    <div class="flex items-center">
+                        <div class="h-15 w-15 rounded-full bg-gray-250 overflow-hidden mr-4">
+                            <img src="Images/Praveen Sharma.jpg" alt="Jessica Williams" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Praveen Sharma</h4>
+                            <p class="text-sm text-gray-600">CEO Maisour, Office Renovation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 md:py-24 bg-amber-500 text-white section-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-6">Clients Who Trust Our Expertise</h1>
+                <div class="flex justify-center items-center space-x-10 mb-10">
+                    <img src="https://www.dubaidet.gov.ae/en/-/media/common/logos/logo-det-teal-30x50.svg?h=31&iar=0&w=52" alt="Maisour" style="max-width: 90px; height: auto; display: block;">
+                    <img src="https://www.meteoradevelopers.com/wp-content/uploads/2023/12/meteora-developers-logo-main.webp" alt="Maisour" style="max-width: 50%; height: auto; display: block;">
+
+            </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Transform Your Space?</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Get a free consultation and quote for your next home improvement or technical service project.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="getQuote()" class="bg-white text-amber-600 hover:bg-gray-100 px-8 py-3 rounded-md text-lg font-medium transition duration-300">Get Free Quote</button>
+                <button onclick="callNow()" class="bg-transparent border-2 border-white hover:bg-white hover:text-amber-600 text-white px-8 py-3 rounded-md text-lg font-medium transition duration-300">Call Now</button>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 bg-white section-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">About <span class="text-amber-500">RRK</span></h2>
+                    <p class="text-gray-600 mb-6">Founded in 2016, RRK Technical Services has grown from a small renovation company to a full-service technical and construction firm serving residential and commercial clients across the region.</p>
+                    <p class="text-gray-600 mb-6">Our team of certified professionals includes architects, interior designers, electricians, plumbers, and skilled craftsmen who bring decades of combined experience to every project.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="fas fa-check-circle text-amber-500 text-xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-gray-800 font-medium">Licensed & Insured Professionals</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="fas fa-check-circle text-amber-500 text-xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-gray-800 font-medium">10-Year Workmanship Guarantee</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="fas fa-check-circle text-amber-500 text-xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-gray-800 font-medium">Sustainable & Eco-Friendly Practices</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gray-200 h-96 w-full rounded-lg overflow-hidden">
+                        <img src="Images/engineer-team-full-professional-quality-for-warehouse-workshop-for-factory-operators-mechanical-engineering-group-of-architects-and-engineers-at-a-construction-site-smiling-ai-generated-photo.jpg" alt="Our Team" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 shadow-lg rounded-lg w-3/4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Our Mission</h3>
+                        <p class="text-gray-600">To deliver exceptional craftsmanship and technical expertise that enhances our clients' living and working environments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-gray-100 section-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Get In <span class="text-amber-500">Touch</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Have questions or ready to start your project? Contact us today.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <form class="space-y-6" onsubmit="handleContactFormSubmit(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-amber-500 focus:border-amber-500" placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-amber-500 focus:border-amber-500" placeholder="Your Email">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-amber-500 focus:border-amber-500" placeholder="Your Phone Number">
+                        </div>
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-gray-700 mb-1">Service Interested In</label>
+                            <select id="service" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-amber-500 focus:border-amber-500">
+                                <option value="">Select a service</option>
+                                <option value="renovation">Home Renovation</option>
+                                <option value="charging">EV Charging Station</option>
+                                <option value="painting">Painting Services</option>
+                                <option value="design">Interior Design</option>
+                                <option value="parking">Parking Design</option>
+                                <option value="maintenance">Technical Maintenance</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-amber-500 focus:border-amber-500" placeholder="Tell us about your project"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-md text-lg font-medium transition duration-300">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div>
+                    <div class="bg-white p-8 rounded-lg shadow-sm h-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 mt-1">
+                                    <i class="fas fa-map-marker-alt text-amber-500 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-medium text-gray-800">Our Office</h4>
+                                    <p class="text-gray-600">P.O Box: 81889, Warehouse No.3, Mostafawi Compound, Al Quoz 1, Dubai, UAE</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 mt-1">
+                                    <i class="fas fa-phone-alt text-amber-500 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-medium text-gray-800">Phone</h4>
+                                    <p class="text-gray-600"><a href="tel:+971522488866" class="text-gray-600 hover:text-amber-600">+971 52 248 8866</a></p>
+                                    <p class="text-gray-600"><a href="tel:+971528738263" class="text-gray-600 hover:text-amber-600">+971 52 873 8263</a></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 mt-1">
+                                    <i class="fas fa-envelope text-amber-500 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-medium text-gray-800">Email</h4>
+                                    <p class="text-gray-600"><a href="mailto:rrk.technical@gmail.com" class="text-grey-500 hover:text-amber-600">rrk.technical@gmail.com</a></p>
+                                    <p class="text-gray-600"><a href="mailto:rrajeshwarr@gmail.com" class="text-grey-500 hover:text-amber-600">rrajeshwarr@gmail.com</a></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 mt-1">
+                                    <i class="fas fa-clock text-amber-500 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-medium text-gray-800">Hours</h4>
+                                    <p class="text-gray-600">Monday - Thursday: 8:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-600">Saturday - Sunday: 8:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-600">Friday: Emergency Services Only</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-tools text-amber-500 text-3xl mr-2"></i>
+                        <span class="text-xl font-bold">RRK<span class="text-amber-500"> TECHNICAL SERVIES</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Your trusted partner for home renovation, technical services, and innovative design solutions.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://facebook.com" target="_blank" class="text-gray-400 hover:text-amber-500 transition duration-300">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="text-gray-400 hover:text-amber-500 transition duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="text-gray-400 hover:text-amber-500 transition duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-amber-500 transition duration-300">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" onclick="learnMore('Home Renovation'); return false;" class="text-gray-400 hover:text-amber-500 transition duration-300">Home Renovation</a></li>
+                        <li><a href="#" onclick="learnMore('EV Charging Installation'); return false;" class="text-gray-400 hover:text-amber-500 transition duration-300">EV Charging Installation</a></li>
+                        <li><a href="#" onclick="learnMore('Painting Services'); return false;" class="text-gray-400 hover:text-amber-500 transition duration-300">Painting Services</a></li>
+                        <li><a href="#" onclick="learnMore('Interior Design'); return false;" class="text-gray-400 hover:text-amber-500 transition duration-300">Interior Design</a></li>
+                        <li><a href="#" onclick="learnMore('Parking Design & Painting'); return false;" class="text-gray-400 hover:text-amber-500 transition duration-300">Parking Design</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-amber-500 transition duration-300">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-amber-500 transition duration-300">Services</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-amber-500 transition duration-300">Projects</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-amber-500 transition duration-300">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-amber-500 transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates and offers.</p>
+                    <form id="newsletter-form" class="flex" onsubmit="handleNewsletterSubmit(event)">
+                        <input type="email" id="newsletter-email" placeholder="Your Email" class="px-4 py-2 w-full rounded-l-md focus:outline-none focus:ring-2 focus:ring-amber-500 text-gray-900" required>
+                        <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-r-md transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 RRK Technical Services. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" onclick="showPolicy('privacy'); return false;" class="text-gray-400 hover:text-amber-500 text-sm transition duration-300">Privacy Policy</a>
+                    <a href="#" onclick="showPolicy('terms'); return false;" class="text-gray-400 hover:text-amber-500 text-sm transition duration-300">Terms of Service</a>
+                    <a href="#" onclick="showPolicy('sitemap'); return false;" class="text-gray-400 hover:text-amber-500 text-sm transition duration-300">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Policy Modals -->
+    <div id="policy-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+            <button onclick="closePolicyModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <div id="policy-content" class="prose max-w-none">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Projects Gallery Modal -->
+    <div id="projects-gallery" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="relative w-full max-w-6xl h-[90vh] bg-white rounded-lg overflow-hidden">
+            <button onclick="closeProjectsGallery()" class="absolute top-4 right-4 z-50 text-white bg-black bg-opacity-50 hover:bg-opacity-75 rounded-full p-2">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <div class="h-full flex flex-col">
+                <!-- Main Image -->
+                <div class="h-3/4 bg-gray-200 relative overflow-hidden">
+                    <img id="gallery-main-image" src="" alt="" class="w-full h-full object-contain">
+                    <button id="prev-project" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 hover:bg-opacity-75 text-white rounded-full p-3">
+                        <i class="fas fa-chevron-left text-xl"></i>
+                    </button>
+                    <button id="next-project" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 hover:bg-opacity-75 text-white rounded-full p-3">
+                        <i class="fas fa-chevron-right text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Thumbnails -->
+                <div class="h-1/4 bg-gray-100 p-4 overflow-x-auto">
+                    <div class="flex space-x-4 h-full" id="gallery-thumbnails">
+                        <!-- Thumbnails will be added here by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Project Info -->
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 text-white">
+                    <h3 id="gallery-project-title" class="text-2xl font-bold"></h3>
+                    <p id="gallery-project-desc" class="text-gray-200"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submission handlers
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+            
+            if (!email) {
+                showAlert('Please enter your email address', 'error');
+                return;
+            }
+
+            // Here you would normally send the data to your server
+            // For demo purposes, we'll just show a success message
+            showAlert('Thank you for subscribing to our newsletter!');
+            document.getElementById('newsletter-email').value = '';
+        }
+
+        function handleContactFormSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !email || !message) {
+                showAlert('Please fill in all required fields', 'error');
+                return;
+            }
+
+            // Here you would normally send the data to your server
+            // For demo purposes, we'll just show a success message
+            let serviceName = '';
+            switch(service) {
+                case 'renovation': serviceName = 'Home Renovation'; break;
+                case 'charging': serviceName = 'EV Charging Station'; break;
+                case 'painting': serviceName = 'Painting Services'; break;
+                case 'design': serviceName = 'Interior Design'; break;
+                case 'parking': serviceName = 'Parking Design'; break;
+                case 'maintenance': serviceName = 'Technical Maintenance'; break;
+                default: serviceName = 'our services';
+            }
+            
+            showAlert(`Thank you for your message. Please Call us at +971 52 248 8866 for immediate assistance.`);
+            
+            // Reset form
+            e.target.reset();
+        }
+
+        function showAlert(message, type = 'success') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `fixed top-4 right-4 px-6 py-4 rounded-md shadow-lg z-50 ${
+                type === 'error' ? 'bg-red-500' : 'bg-green-500'
+            } text-white`;
+            alertDiv.textContent = message;
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        // Projects gallery data
+        const projectsGallery = [
+            {
+                title: "Modern Kitchen Makeover",
+                images: [
+                    "Images/Kitchen.jpg",
+                    "Images/Kitchen Working.jpg",
+                    "Images/Modern Kitchen.jpg"
+                ]
+                
+            },
+            {
+                title: "Residential EV Charging Station",
+                images: [
+                    "Images/EV Garage charge point.jpg",
+                    "Images/EV Indoor Tesla.jpg",                ]
+            },
+            {
+                title: "Contemporary Office Space",
+                images: [
+                    "Images/An-executive-office-that-exudes-elegance-and-innovation-setting-the-standard-for-luxury.jpg",
+                    "Images/A-high-profile-meeting-room-boasting-modern-sophistication-and-attention-grabbing-details.jpg",
+                    "Images/An-elegant-blend-of-contemporary-and-traditional-elements-creates-a-luxurious-manager-workspace.jpg"
+                ]
+            },
+             {
+                title: "Parking Lot Redesign",
+                images: [
+                    "Images/Parking outdor.jpg",
+                    "Images/Parking.jpeg",
+                ]
+            }
+        ];
+
+        function getQuote(service = '') {
+            scrollToSection('#contact');
+            document.querySelector('#service').value = service.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+            document.querySelector('#message').value = `I'm interested in ${service} services. Please provide more information.`;
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.querySelector(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function openContactForm() {
+            scrollToSection('#contact');
+            document.querySelector('#service').value = '';
+            document.querySelector('#message').value = '';
+        }
+
+
+        function callNow() {
+            showAlert('Calling our office at +971 52 248 8866');
+        }
+
+        let currentProjectIndex = 0;
+
+        function viewAllProjects() {
+            const gallery = document.getElementById('projects-gallery');
+            gallery.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Load first project by default
+            currentProjectIndex = 0;
+            loadProjectToGallery(currentProjectIndex);
+            
+            // Add event listeners for navigation
+            document.getElementById('prev-project').addEventListener('click', () => {
+                currentProjectIndex = (currentProjectIndex - 1 + projectsGallery.length) % projectsGallery.length;
+                loadProjectToGallery(currentProjectIndex);
+            });
+            
+            document.getElementById('next-project').addEventListener('click', () => {
+                currentProjectIndex = (currentProjectIndex + 1) % projectsGallery.length;
+                loadProjectToGallery(currentProjectIndex);
+            });
+        }
+
+        function closeProjectsGallery() {
+            document.getElementById('projects-gallery').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function loadProjectToGallery(index) {
+            currentProjectIndex = index;
+            const project = projectsGallery[currentProjectIndex];
+            const mainImg = document.getElementById('gallery-main-image');
+            const thumbnails = document.getElementById('gallery-thumbnails');
+            const title = document.getElementById('gallery-project-title');
+            const desc = document.getElementById('gallery-project-desc');
+            
+            // Set main image and info
+            mainImg.src = project.images[0];
+            mainImg.alt = project.title;
+            title.textContent = project.title;
+            desc.textContent = project.description;
+            
+            // Clear thumbnails
+            thumbnails.innerHTML = '';
+            
+            // Add thumbnails
+            project.images.forEach((img, i) => {
+                const thumb = document.createElement('div');
+                thumb.className = 'flex-shrink-0 w-32 h-full cursor-pointer border-4 border-transparent hover:border-amber-500 transition-all';
+                thumb.innerHTML = `<img src="${img}" alt="${project.title} - ${i+1}" class="w-full h-full object-cover">`;
+                thumb.onclick = () => {
+                    mainImg.src = img;
+                    // Highlight selected thumbnail
+                    document.querySelectorAll('#gallery-thumbnails div').forEach(t => {
+                        t.classList.remove('border-amber-500');
+                        t.classList.add('border-transparent');
+                    });
+                    thumb.classList.add('border-amber-500');
+                    thumb.classList.remove('border-transparent');
+                };
+                thumbnails.appendChild(thumb);
+            });
+            
+            // Highlight first thumbnail
+            thumbnails.firstChild.classList.add('border-amber-500');
+            thumbnails.firstChild.classList.remove('border-transparent');
+        }
+
+        function viewDetails(project) {
+            // Create modal container
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            modal.id = 'project-modal';
+            
+            // Modal content
+            let content = '';
+            let image = '';
+            
+            switch(project) {
+                case 'Modern Kitchen Makeover':
+                    image = 'Images/Modern Kitchen.jpg';
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Modern Kitchen Makeover</h3>
+                        <img src="${image}" alt="Modern Kitchen" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Project Details:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Complete demolition of existing kitchen</li>
+                                    <li>Custom cabinetry installation</li>
+                                    <li>Quartz countertops</li>
+                                    <li>Smart appliance integration</li>
+                                    <li>LED under-cabinet lighting</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Specifications:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Project Duration: 6 weeks</li>
+                                    <li>Square Footage: 250 sq ft</li>
+                                    <li>Materials: Maple wood, Quartz, Stainless steel</li>
+                                    <li>Special Features: Smart faucet, Touchless trash can</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">Client: Sarah Johnson, Completed: June 2023</p>
+                    `;
+                    break;
+                    
+                case 'Residential EV Charging Station':
+                    image = 'Images/EV Indoor Tesla.jpg';
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Residential EV Charging Station</h3>
+                        <img src="${image}" alt="EV Charging" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Installation Details:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>JuiceBox 40 Level 2 Charger</li>
+                                    <li>Dedicated 50-amp circuit</li>
+                                    <li>WiFi connectivity</li>
+                                    <li>Weatherproof outdoor enclosure</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Specifications:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Installation Time: 6 hours</li>
+                                    <li>Charging Speed: 30 miles/hour</li>
+                                    <li>Smartphone app control</li>
+                                    <li>Energy monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">Client: Michael Chen, Completed: March 2023</p>
+                    `;
+                    break;
+                    
+                case 'Contemporary Office Space':
+                    image = 'Images/An-executive-office-that-exudes-elegance-and-innovation-setting-the-standard-for-luxury.jpg';
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Contemporary Office Space</h3>
+                        <img src="${image}" alt="Office Space" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Design Elements:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Open concept workspace</li>
+                                    <li>Acoustic paneling</li>
+                                    <li>Modular furniture</li>
+                                    <li>Biophilic design elements</li>
+                                    <li>Smart lighting system</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Specifications:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Project Duration: 8 weeks</li>
+                                    <li>Square Footage: 5,000 sq ft</li>
+                                    <li>Workstations: 50</li>
+                                    <li>Conference Rooms: 4</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">Client: TechStart Inc., Completed: January 2023</p>
+                    `;
+                    break;
+                
+                default:
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">${project}</h3>
+                        <p class="text-gray-600">Detailed information about this project is coming soon. Please contact us for specific questions.</p>
+                    `;
+            }
+            
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+                    <button onclick="document.getElementById('project-modal').remove()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                    ${content}
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="document.getElementById('project-modal').remove(); getQuote('${project}')" 
+                                class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-md font-medium transition duration-300">
+                            Get Similar Project Quote
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function learnMore(service) {
+            // Create modal container
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            modal.id = 'service-modal';
+            
+            // Modal content
+            let content = '';
+            let image = '';
+            
+            switch(service) {
+                case 'Home Renovation':
+                    image = 'Images/Before-and-after-villa-renovation-in-Dubai-showing-modern-design-transformation.jpg';
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Home Renovation Services</h3>
+                        <img src="${image}" alt="Home Renovation" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Services Include:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Complete kitchen and bathroom remodels</li>
+                                    <li>Room additions and extensions</li>
+                                    <li>Structural modifications and repairs</li>
+                                    <li>Flooring installation</li>
+                                    <li>Custom cabinetry and built-ins</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Why Choose Us:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Certified carpenters, plumbers, and electricians</li>
+                                    <li>3D renderings of proposed changes</li>
+                                    <li>High-quality materials</li>
+                                    <li>10-year workmanship guarantee</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">Average project timeline: 4-8 weeks depending on scope</p>
+                    `;
+                    break;
+                    
+                case 'EV Charging Station Installation':
+                    image = 'Images/EV Charge point on Outside.jpg';
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">EV Charging Installation</h3>
+                        <img src="${image}" alt="EV Charging" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Installation Options:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Residential Level 2 chargers</li>
+                                    <li>Commercial charging stations</li>
+                                    <li>Smart charging solutions</li>
+                                    <li>Electrical panel upgrades</li>
+                                    <li>Permitting assistance</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Brands We Work With:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Tesla</li>
+                                    <li>ChargePoint</li>
+                                    <li>JuiceBox</li>
+                                    <li>ClipperCreek</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">Typical installation time: 4-8 hours</p>
+                    `;
+                    break;
+                    
+                case 'Painting Services':
+                    image = 'Images/Painting.jpg';
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Professional Painting Services</h3>
+                        <img src="${image}" alt="Painting Services" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Our Services:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Interior wall painting & finishing</li>
+                                    <li>Exterior house painting</li>
+                                    <li>Cabinetry refinishing</li>
+                                    <li>Specialty finishes (faux, Venetian plaster)</li>
+                                    <li>Wallpaper removal & installation</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Why Choose Us:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Premium quality paints (Sherwin-Williams, Benjamin Moore)</li>
+                                    <li>Detailed surface preparation</li>
+                                    <li>Clean, dust-free application</li>
+                                    <li>5-year warranty on exterior work</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">Average project timeline: 1-5 days depending on scope</p>
+                    `;
+                    break;
+                    
+                case 'Interior Design':
+                    image = 'Images/Hallway.jpg';
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Interior Design Solutions</h3>
+                        <img src="${image}" alt="Interior Design" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Design Services:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Residential interior design</li>
+                                    <li>Commercial space planning</li>
+                                    <li>3D renderings & virtual walkthroughs</li>
+                                    <li>Furniture selection & procurement</li>
+                                    <li>Lighting design & automation</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Our Approach:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Client-centered design process</li>
+                                    <li>Sustainable material selection</li>
+                                    <li>Smart home integration</li>
+                                    <li>Turnkey project management</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">Design packages starting at $1,500</p>
+                    `;
+                    break;
+                    
+                case 'Parking Design & Painting':
+                    image = 'Images/Parking outdor.jpg';
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Parking Design & Painting</h3>
+                        <img src="${image}" alt="Parking Design" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Our Services:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Parking lot layout & design</li>
+                                    <li>Line striping & marking</li>
+                                    <li>ADA compliant spaces</li>
+                                    <li>Traffic flow optimization</li>
+                                    <li>Bollard & wheel stop installation</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Materials Used:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Thermoplastic markings (most durable)</li>
+                                    <li>Epoxy & acrylic paints</li>
+                                    <li>Reflective glass beads for night visibility</li>
+                                    <li>UV-resistant coatings</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">Typical project completion: 1-3 days</p>
+                    `;
+                    break;
+                    
+                case 'Technical Maintenance':
+                    image = 'Images/computer-keyboard-maintenance-construction-workers-r9pos5qobmspmy0d.jpg';
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Technical Maintenance Services</h3>
+                        <img src="${image}" alt="Technical Maintenance" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Maintenance Areas:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Electrical systems & wiring</li>
+                                    <li>Plumbing repairs & installations</li>
+                                    <li>HVAC servicing</li>
+                                    <li>Smart home technology</li>
+                                    <li>Appliance installation</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Our Technicians:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                                    <li>Licensed & certified professionals</li>
+                                    <li>24/7 emergency service</li>
+                                    <li>Preventative maintenance programs</li>
+                                    <li>Same-day service available</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">Response time: 2-4 hours for emergencies</p>
+                    `;
+                    break;
+                
+                default:
+                    content = `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">${service}</h3>
+                        <p class="text-gray-600">Detailed information about this service is coming soon. Please contact us for specific questions.</p>
+                    `;
+            }
+            
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+                    <button onclick="document.getElementById('service-modal').remove()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                    ${content}
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="document.getElementById('service-modal').remove(); getQuote('${service}')" 
+                                class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-md font-medium transition duration-300">
+                            Get Quote
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showAlert('Thank you for your message. Please Call us at +971 52 248 8866 for immediate assistance.');
+            this.reset();
+        });
+
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Scroll animations for sections
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-show');
+                    entry.target.classList.remove('section-hidden');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        });
+
+        document.querySelectorAll('.section-hidden').forEach(el => {
+            sectionObserver.observe(el);
+        });
+
+        // Element animations
+        const elementObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('animate-slide-left')) {
+                        entry.target.classList.add('animate-slide-left');
+                    } else if (entry.target.classList.contains('animate-slide-right')) {
+                        entry.target.classList.add('animate-slide-right');
+                    } else {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+
+        document.querySelectorAll('.service-card, .hero-bg > div, .testimonial, .project-card').forEach(el => {
+            elementObserver.observe(el);
+        });
+
+        // Add random animation delays to service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Policy content
+        const policyContents = {
+            privacy: `
+                <h1>Privacy Policy</h1>
+<p>Last updated: June 28, 2025</p>
+<p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>
+<p>We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy. This Privacy Policy has been created with the help of the <a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank">Privacy Policy Generator</a>.</p>
+
+<h2>Interpretation and Definitions</h2>
+<h3>Interpretation</h3>
+<p>The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
+<h3>Definitions</h3>
+<p>For the purposes of this Privacy Policy:</p>
+<ul>
+<li>
+<p><strong>Account</strong> means a unique account created for You to access our Service or parts of our Service.</p>
+</li>
+<li>
+<p><strong>Affiliate</strong> means an entity that controls, is controlled by or is under common control with a party, where &quot;control&quot; means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.</p>
+</li>
+<li>
+<p><strong>Company</strong> (referred to as either &quot;the Company&quot;, &quot;We&quot;, &quot;Us&quot; or &quot;Our&quot; in this Agreement) refers to RRK TECHNICAL SERVICES LLC, P.O Box: 81889, Warehouse No.3, Mostafawi Compound, Al Quoz 1, Dubai, UAE.</p>
+</li>
+<li>
+<p><strong>Cookies</strong> are small files that are placed on Your computer, mobile device or any other device by a website, containing the details of Your browsing history on that website among its many uses.</p>
+</li>
+<li>
+<p><strong>Country</strong> refers to:  United Arab Emirates</p>
+</li>
+<li>
+<p><strong>Device</strong> means any device that can access the Service such as a computer, a cellphone or a digital tablet.</p>
+</li>
+<li>
+<p><strong>Personal Data</strong> is any information that relates to an identified or identifiable individual.</p>
+</li>
+<li>
+<p><strong>Service</strong> refers to the Website.</p>
+</li>
+<li>
+<p><strong>Service Provider</strong> means any natural or legal person who processes the data on behalf of the Company. It refers to third-party companies or individuals employed by the Company to facilitate the Service, to provide the Service on behalf of the Company, to perform services related to the Service or to assist the Company in analyzing how the Service is used.</p>
+</li>
+<li>
+<p><strong>Usage Data</strong> refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit).</p>
+</li>
+<li>
+<p><strong>Website</strong> refers to RRK TECHNICAL SERVICES, accessible from <a href="https://rrktechnicalservices.com" rel="external nofollow noopener" target="_blank">https://rrktechnicalservices.com</a></p>
+</li>
+<li>
+<p><strong>You</strong> means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.</p>
+</li>
+</ul>
+<h2>Collecting and Using Your Personal Data</h2>
+<h3>Types of Data Collected</h3>
+<h4>Personal Data</h4>
+<p>While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:</p>
+<ul>
+<li>
+<p>Email address</p>
+</li>
+<li>
+<p>First name and last name</p>
+</li>
+<li>
+<p>Phone number</p>
+</li>
+<li>
+<p>Address, State, Province, ZIP/Postal code, City</p>
+</li>
+<li>
+<p>Usage Data</p>
+</li>
+</ul>
+<h4>Usage Data</h4>
+<p>Usage Data is collected automatically when using the Service.</p>
+<p>Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>
+<p>When You access the Service by or through a mobile device, We may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device unique ID, the IP address of Your mobile device, Your mobile operating system, the type of mobile Internet browser You use, unique device identifiers and other diagnostic data.</p>
+<p>We may also collect information that Your browser sends whenever You visit our Service or when You access the Service by or through a mobile device.</p>
+<h4>Tracking Technologies and Cookies</h4>
+<p>We use Cookies and similar tracking technologies to track the activity on Our Service and store certain information. Tracking technologies used are beacons, tags, and scripts to collect and track information and to improve and analyze Our Service. The technologies We use may include:</p>
+<ul>
+<li><strong>Cookies or Browser Cookies.</strong> A cookie is a small file placed on Your Device. You can instruct Your browser to refuse all Cookies or to indicate when a Cookie is being sent. However, if You do not accept Cookies, You may not be able to use some parts of our Service. Unless you have adjusted Your browser setting so that it will refuse Cookies, our Service may use Cookies.</li>
+<li><strong>Web Beacons.</strong> Certain sections of our Service and our emails may contain small electronic files known as web beacons (also referred to as clear gifs, pixel tags, and single-pixel gifs) that permit the Company, for example, to count users who have visited those pages or opened an email and for other related website statistics (for example, recording the popularity of a certain section and verifying system and server integrity).</li>
+</ul>
+<p>Cookies can be &quot;Persistent&quot; or &quot;Session&quot; Cookies. Persistent Cookies remain on Your personal computer or mobile device when You go offline, while Session Cookies are deleted as soon as You close Your web browser. You can learn more about cookies on <a href="https://www.termsfeed.com/blog/cookies/#What_Are_Cookies" target="_blank">TermsFeed website</a> article.</p>
+<p>We use both Session and Persistent Cookies for the purposes set out below:</p>
+<ul>
+<li>
+<p><strong>Necessary / Essential Cookies</strong></p>
+<p>Type: Session Cookies</p>
+<p>Administered by: Us</p>
+<p>Purpose: These Cookies are essential to provide You with services available through the Website and to enable You to use some of its features. They help to authenticate users and prevent fraudulent use of user accounts. Without these Cookies, the services that You have asked for cannot be provided, and We only use these Cookies to provide You with those services.</p>
+</li>
+<li>
+<p><strong>Cookies Policy / Notice Acceptance Cookies</strong></p>
+<p>Type: Persistent Cookies</p>
+<p>Administered by: Us</p>
+<p>Purpose: These Cookies identify if users have accepted the use of cookies on the Website.</p>
+</li>
+<li>
+<p><strong>Functionality Cookies</strong></p>
+<p>Type: Persistent Cookies</p>
+<p>Administered by: Us</p>
+<p>Purpose: These Cookies allow us to remember choices You make when You use the Website, such as remembering your login details or language preference. The purpose of these Cookies is to provide You with a more personal experience and to avoid You having to re-enter your preferences every time You use the Website.</p>
+</li>
+</ul>
+<p>For more information about the cookies we use and your choices regarding cookies, please visit our Cookies Policy or the Cookies section of our Privacy Policy.</p>
+<h3>Use of Your Personal Data</h3>
+<p>The Company may use Personal Data for the following purposes:</p>
+<ul>
+<li>
+<p><strong>To provide and maintain our Service</strong>, including to monitor the usage of our Service.</p>
+</li>
+<li>
+<p><strong>To manage Your Account:</strong> to manage Your registration as a user of the Service. The Personal Data You provide can give You access to different functionalities of the Service that are available to You as a registered user.</p>
+</li>
+<li>
+<p><strong>For the performance of a contract:</strong> the development, compliance and undertaking of the purchase contract for the products, items or services You have purchased or of any other contract with Us through the Service.</p>
+</li>
+<li>
+<p><strong>To contact You:</strong> To contact You by email, telephone calls, SMS, or other equivalent forms of electronic communication, such as a mobile application's push notifications regarding updates or informative communications related to the functionalities, products or contracted services, including the security updates, when necessary or reasonable for their implementation.</p>
+</li>
+<li>
+<p><strong>To provide You</strong> with news, special offers and general information about other goods, services and events which we offer that are similar to those that you have already purchased or enquired about unless You have opted not to receive such information.</p>
+</li>
+<li>
+<p><strong>To manage Your requests:</strong> To attend and manage Your requests to Us.</p>
+</li>
+<li>
+<p><strong>For business transfers:</strong> We may use Your information to evaluate or conduct a merger, divestiture, restructuring, reorganization, dissolution, or other sale or transfer of some or all of Our assets, whether as a going concern or as part of bankruptcy, liquidation, or similar proceeding, in which Personal Data held by Us about our Service users is among the assets transferred.</p>
+</li>
+<li>
+<p><strong>For other purposes</strong>: We may use Your information for other purposes, such as data analysis, identifying usage trends, determining the effectiveness of our promotional campaigns and to evaluate and improve our Service, products, services, marketing and your experience.</p>
+</li>
+</ul>
+<p>We may share Your personal information in the following situations:</p>
+<ul>
+<li><strong>With Service Providers:</strong> We may share Your personal information with Service Providers to monitor and analyze the use of our Service,  to contact You.</li>
+<li><strong>For business transfers:</strong> We may share or transfer Your personal information in connection with, or during negotiations of, any merger, sale of Company assets, financing, or acquisition of all or a portion of Our business to another company.</li>
+<li><strong>With Affiliates:</strong> We may share Your information with Our affiliates, in which case we will require those affiliates to honor this Privacy Policy. Affiliates include Our parent company and any other subsidiaries, joint venture partners or other companies that We control or that are under common control with Us.</li>
+<li><strong>With business partners:</strong> We may share Your information with Our business partners to offer You certain products, services or promotions.</li>
+<li><strong>With other users:</strong> when You share personal information or otherwise interact in the public areas with other users, such information may be viewed by all users and may be publicly distributed outside.</li>
+<li><strong>With Your consent</strong>: We may disclose Your personal information for any other purpose with Your consent.</li>
+</ul>
+<h3>Retention of Your Personal Data</h3>
+<p>The Company will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with our legal obligations (for example, if we are required to retain your data to comply with applicable laws), resolve disputes, and enforce our legal agreements and policies.</p>
+<p>The Company will also retain Usage Data for internal analysis purposes. Usage Data is generally retained for a shorter period of time, except when this data is used to strengthen the security or to improve the functionality of Our Service, or We are legally obligated to retain this data for longer time periods.</p>
+<h3>Transfer of Your Personal Data</h3>
+<p>Your information, including Personal Data, is processed at the Company's operating offices and in any other places where the parties involved in the processing are located. It means that this information may be transferred to — and maintained on — computers located outside of Your state, province, country or other governmental jurisdiction where the data protection laws may differ than those from Your jurisdiction.</p>
+<p>Your consent to this Privacy Policy followed by Your submission of such information represents Your agreement to that transfer.</p>
+<p>The Company will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy and no transfer of Your Personal Data will take place to an organization or a country unless there are adequate controls in place including the security of Your data and other personal information.</p>
+<h3>Delete Your Personal Data</h3>
+<p>You have the right to delete or request that We assist in deleting the Personal Data that We have collected about You.</p>
+<p>Our Service may give You the ability to delete certain information about You from within the Service.</p>
+<p>You may update, amend, or delete Your information at any time by signing in to Your Account, if you have one, and visiting the account settings section that allows you to manage Your personal information. You may also contact Us to request access to, correct, or delete any personal information that You have provided to Us.</p>
+<p>Please note, however, that We may need to retain certain information when we have a legal obligation or lawful basis to do so.</p>
+<h3>Disclosure of Your Personal Data</h3>
+<h4>Business Transactions</h4>
+<p>If the Company is involved in a merger, acquisition or asset sale, Your Personal Data may be transferred. We will provide notice before Your Personal Data is transferred and becomes subject to a different Privacy Policy.</p>
+<h4>Law enforcement</h4>
+<p>Under certain circumstances, the Company may be required to disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).</p>
+<h4>Other legal requirements</h4>
+<p>The Company may disclose Your Personal Data in the good faith belief that such action is necessary to:</p>
+<ul>
+<li>Comply with a legal obligation</li>
+<li>Protect and defend the rights or property of the Company</li>
+<li>Prevent or investigate possible wrongdoing in connection with the Service</li>
+<li>Protect the personal safety of Users of the Service or the public</li>
+<li>Protect against legal liability</li>
+</ul>
+<h3>Security of Your Personal Data</h3>
+<p>The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While We strive to use commercially acceptable means to protect Your Personal Data, We cannot guarantee its absolute security.</p>
+<h2>Children's Privacy</h2>
+<p>Our Service does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from anyone under the age of 13. If You are a parent or guardian and You are aware that Your child has provided Us with Personal Data, please contact Us. If We become aware that We have collected Personal Data from anyone under the age of 13 without verification of parental consent, We take steps to remove that information from Our servers.</p>
+<p>If We need to rely on consent as a legal basis for processing Your information and Your country requires consent from a parent, We may require Your parent's consent before We collect and use that information.</p>
+<h2>Links to Other Websites</h2>
+<p>Our Service may contain links to other websites that are not operated by Us. If You click on a third party link, You will be directed to that third party's site. We strongly advise You to review the Privacy Policy of every site You visit.</p>
+<p>We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.</p>
+<h2>Changes to this Privacy Policy</h2>
+<p>We may update Our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page.</p>
+<p>We will let You know via email and/or a prominent notice on Our Service, prior to the change becoming effective and update the &quot;Last updated&quot; date at the top of this Privacy Policy.</p>
+<p>You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
+<h2>Contact Us</h2>
+<p>If you have any questions about this Privacy Policy, You can contact us:</p>
+<ul>
+<li>
+<p>By email:  rrk.technical@gmail.com</p>
+</li>
+<li>
+<p>By visiting this page on our website: <a href="https://rrktechnicalservices.com/contact/" rel="external nofollow noopener" target="_blank">https://rrktechnicalservices.com/contact/</a></p>
+</li>
+</ul>
+
+            `,
+            terms: `
+                <h2>Terms of Service</h2>
+                <p><strong>Last Updated:</strong> January 1, 2023</p>
+                <h3>1. Services</h3>
+                <p>RRK Technical Services provides home renovation, construction, and technical services as described on our website. All services are subject to:</p>
+                <ul>
+                    <li>Written estimates and contracts</li>
+                    <li>Local building codes and regulations</li>
+                    <li>Availability of materials and labor</li>
+                </ul>
+                <h3>2. Payments</h3>
+                <p>Payment terms will be specified in your contract. Typical terms include:</p>
+                <ul>
+                    <li>Deposit required to begin work</li>
+                    <li>Progress payments during project</li>
+                    <li>Final payment upon completion and inspection</li>
+                </ul>
+                <h3>3. Warranties</h3>
+                <p>We provide a 10-year workmanship guarantee on structural elements and a 2-year guarantee on all other work. Manufacturer warranties apply to materials.</p>
+                <h3>4. Cancellation</h3>
+                <p>Cancellation policies will be specified in your contract. Typically:</p>
+                <ul>
+                    <li>Deposits may be refundable if cancelled before work begins</li>
+                    <li>Cancellation fees may apply after work has started</li>
+                </ul>
+            `,
+            sitemap: `
+                <h2>Website Sitemap</h2>
+                <div class="mt-4">
+                    <a href="https://maps.app.goo.gl/mrCHLz71fgiKVJvo9" 
+                       target="_blank" 
+                       class="inline-block bg-gray-100 hover:bg-gray-500 rounded-lg p-4 transition duration-300">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-amber-500 text-xl mr-3"></i>
+                            <div>
+                                <p class="font-medium text-gray-800">RRK Office</p>
+                                <p class="text-sm text-gray-600">P.O Box: 81889, Warehouse No.3, Mostafawi Compound, Al Quoz 1 </p>
+                                <p class="text-sm text-gray-600">Dubai, UAE</p>
+                                <p class="text-xs text-amber-500 mt-1">View on Google Maps →</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+            `
+        };
+
+        function showPolicy(type) {
+            const modal = document.getElementById('policy-modal');
+            const content = document.getElementById('policy-content');
+            
+            content.innerHTML = policyContents[type];
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePolicyModal() {
+            document.getElementById('policy-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
